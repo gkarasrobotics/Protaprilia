@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Υπουργείο Παιδείας - Επείγουσα Ανακοίνωση</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e3c4c 0%, #0f2a36 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 16px;
+        }
+
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .header {
+            background: #003366;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: white;
+        }
+
+        .logo {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .header-text h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .header-text p {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 28px 24px 32px;
+        }
+
+        .badge {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 10px 16px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .text {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 24px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: #475569;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        /* Timer area */
+        .timer-container {
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 20px;
+            margin: 24px 0 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .hourglass {
+            font-size: 3.5rem;
+            display: inline-block;
+            animation: flip 2s infinite ease;
+            margin-bottom: 12px;
+        }
+
+        @keyframes flip {
+            0% { transform: rotate(0deg); opacity: 1; }
+            50% { transform: rotate(180deg); opacity: 0.6; }
+            100% { transform: rotate(360deg); opacity: 1; }
+        }
+
+        .countdown {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #003366;
+            font-family: monospace;
+            letter-spacing: 4px;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        /* Animation message (εμφανίζεται μετά το χρονόμετρο) */
+        .prank-container {
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .prank-message-animated {
+            background: linear-gradient(135deg, #facc15, #ffb347);
+            border-radius: 60px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+            animation: bouncePop 0.6s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+        }
+
+        .prank-message-animated h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .prank-message-animated p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .confetti-icon {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: spinConfetti 0.5s ease;
+        }
+
+        @keyframes bouncePop {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spinConfetti {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Game button */
+        .game-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border: none;
+            width: 100%;
+            padding: 18px 0;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            margin-top: 28px;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .game-btn:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <div class="logo">ΥΠ</div>
+        <div class="header-text">
+            <h2>Υπουργείο Παιδείας, Θρησκευμάτων & Αθλητισμού</h2>
+            <p>Ελλάδα • Επίσημη Ανακοίνωση</p>
+        </div>
+    </div>
+    <div class="content">
+        <div class="badge">
+            📢 ΑΠΟΚΛΕΙΣΤΙΚΟ • ΕΠΕΙΓΟΝ
+        </div>
+        <div class="title">
+            Αναστολή λειτουργίας σχολείων σε όλη την Ελλάδα
+        </div>
+        <div class="text">
+            Μετά από έκτακτη συνεδρίαση της Επιτροπής Λοιμωξιολόγων και του Υπουργικού Συμβουλίου, 
+            αποφασίστηκε η <strong>προσωρινή αναστολή λειτουργίας όλων των σχολικών μονάδων (Πρωτοβάθμιας και Δευτεροβάθμιας Εκπαίδευσης)</strong> 
+            για αύριο, <strong>Πέμπτη 2 Απριλίου 2026</strong>, σε ολόκληρη την επικράτεια.
+        </div>
+        <div class="highlight">
+            ⚠️ Η απόφαση ισχύει για όλες τις βαθμίδες εκπαίδευσης, συμπεριλαμβανομένων των φροντιστηρίων και των Κέντρων Ξένων Γλωσσών.
+        </div>
+        <div class="date">
+            📅 Ανακοινώθηκε: 1 Απριλίου 2026, 14:30
+        </div>
+
+        <!-- Timer + Hourglass -->
+        <div class="timer-container" id="timerContainer">
+            <div class="hourglass">⌛</div>
+            <div class="countdown" id="countdown">15</div>
+            <div class="timer-label">δευτερόλεπτα μέχρι την αυτόματη επιβεβαίωση</div>
+        </div>
+
+        <!-- Prank message (αρχικά κρυμμένο) -->
+        <div class="prank-container" id="prankContainer">
+            <div class="prank-message-animated">
+                <div class="confetti-icon">🎉</div>
+                <h2>🎭 ΚΑΛΗ ΠΡΩΤΑΠΡΙΛΙΑ! 🎭</h2>
+                <p>📚 Τα σχολεία αύριο θα λειτουργήσουν κανονικά! 📚</p>
+		<p>📚 Θείος Παναγιώτης 📚</p>
+		
+                <div class="confetti-icon" style="margin-top: 10px;">😂</div>
+            </div>
+        </div>
+
+        <!-- Κουμπί για παιχνίδι (θα εμφανιστεί μαζί με το μήνυμα) -->
+        <div id="gameButtonArea" style="display: none;">
+            <a href="https://wordwall.net/el/resource/15022161/πασχαλινα-παιχνιδια/ποσο" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                <button class="game-btn" id="gameBtn">
+                    🎮 Ώρα για παιχνίδι πατήστε εδώ χαχαχα 🎮
+                </button>
+            </a>
+        </div>
+
+        <div class="footer">
+            Υπουργείο Παιδείας • Επίσημη ενημέρωση
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const timerContainer = document.getElementById('timerContainer');
+        const countdownEl = document.getElementById('countdown');
+        const prankContainer = document.getElementById('prankContainer');
+        const gameButtonArea = document.getElementById('gameButtonArea');
+
+        let countdownValue = 15;
+        let countdownInterval = null;
+        let revealed = false;
+
+        // Συνάρτηση που τρέχει όταν τελειώσει το χρονόμετρο
+        function revealAprilFools() {
+            if (revealed) return;
+            revealed = true;
+
+            // Σταματάμε το χρονόμετρο
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+
+            // Κρύβουμε το timer container με εφέ
+            timerContainer.style.display = 'none';
+
+            // Εμφανίζουμε το μήνυμα με την κινούμενη εικόνα
+            prankContainer.style.display = 'block';
+
+            // Εμφανίζουμε το κουμπί για παιχνίδι (λίγο μετά για καλύτερη ροή)
+            setTimeout(() => {
+                gameButtonArea.style.display = 'block';
+            }, 400);
+        }
+
+        // Ξεκινάμε τον μετρητή
+        function startCountdown() {
+            countdownInterval = setInterval(() => {
+                if (revealed) {
+                    // Αν έχει ήδη εμφανιστεί η φάρσα, σταματάμε
+                    if (countdownInterval) clearInterval(countdownInterval);
+                    return;
+                }
+
+                if (countdownValue <= 1) {
+                    // Τέλος χρονομέτρου
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                    revealAprilFools();
+                } else {
+                    countdownValue--;
+                    countdownEl.innerText = countdownValue;
+                }
+            }, 1000);
+        }
+
+        startCountdown();
+
+        // Προαιρετικό: δόνηση όταν εμφανίζεται το μήνυμα (για mobile fun)
+        function vibrateOnReveal() {
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(200);
+            }
+        }
+
+        // Ενσωμάτωση δόνησης στην αποκάλυψη (χωρίς να χαλάει η λειτουργία)
+        const originalReveal = revealAprilFools;
+        window.revealAprilFools = function() {
+            originalReveal();
+            vibrateOnReveal();
+        };
+        // override
+        revealAprilFools = function() {
+            if (revealed) return;
+            revealed = true;
+            if (countdownInterval) clearInterval(countdownInterval);
+            timerContainer.style.display = 'none';
+            prankContainer.style.display = 'block';
+            setTimeout(() => { gameButtonArea.style.display = 'block'; }, 400);
+            vibrateOnReveal();
+        };
+
+        // Ασφάλεια: αν κάτι πάει στραβά, το reveal θα λειτουργήσει
+    })();
+</script>
+</body>
+</html>
